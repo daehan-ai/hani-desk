@@ -1527,7 +1527,14 @@
   }
 
   function addScheduleItem(box, value) {
-    var raw = textOf(value);
+    var raw = '';
+    if (value && typeof value === 'object') {
+      var when0 = textOf(value.time || value.at || value.when);
+      var what0 = textOf(value.title || value.name || value.text || value.summary || value.what);
+      raw = when0 && what0 ? when0 + ' · ' + what0 : (when0 || what0);
+    } else {
+      raw = textOf(value);
+    }
     if (!raw) return;
     var li = document.createElement('li');
     li.className = 'schedule-item';
@@ -1585,7 +1592,7 @@
     briefingDateEl.textContent = label ? label + ' · 매일 07:18 자동 갱신' : '매일 07:18 자동 갱신';
     briefingDateEl.classList.remove('is-loading');
 
-    var summary = textOf(b.summary);
+    var summary = textOf(b.summary || b.brief || b.text);
     briefingSummaryEl.textContent = summary || (list.length ? '오늘 일정 ' + list.length + '건이에요.' : '오늘은 정해진 일정이 없어요.');
     briefingSummaryEl.classList.remove('is-loading');
 
@@ -1615,7 +1622,7 @@
     briefingFootEl.hidden = briefingHighlightsEl.hidden && weatherLineEl.hidden;
 
     var notes = [];
-    var stamp = stampLabel(b.updated_at);
+    var stamp = stampLabel(b.updated_at || b.updatedAt);
     if (stamp) notes.push('마지막 갱신 ' + stamp);
     if (dayKey(b.date) && dayKey(b.date) < todayKey()) {
       notes.push('오늘 운세·일정은 07:18 브리핑에서 채워져요');
