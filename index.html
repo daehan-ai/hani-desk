@@ -567,7 +567,7 @@
     gap:clamp(12px,1.8vw,20px);
   }
   .briefing-pane,.fortune-pane{ min-width:0; border-radius:var(--r-sm); padding:15px 16px 16px; }
-  .briefing-pane{ background:var(--paper-2); border:1px solid var(--line); }
+  .briefing-pane{ display:flex; flex-direction:column; background:var(--paper-2); border:1px solid var(--line); }
   .fortune-pane{
     background:linear-gradient(158deg,var(--mustard-mist),var(--paper-2) 78%);
     border:1px solid rgba(238,174,60,.3);
@@ -583,15 +583,16 @@
   .schedule-item .tick{ flex:0 0 auto; width:7px; height:7px; margin-top:6px; border-radius:50%; background:var(--sage); box-shadow:0 0 0 3px var(--sage-mist); }
   .schedule-item .when{ font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; }
   .schedule-empty{ font-size:.8rem; color:var(--ink-3); }
+  .briefing-foot{ margin-top:auto; padding-top:12px; border-top:1px dashed var(--line); }
   .briefing-highlights{
-    list-style:none; margin:12px 0 0; padding:10px 0 0; border-top:1px dashed var(--line);
+    list-style:none; margin:0; padding:0;
     display:flex; flex-direction:column; gap:5px;
   }
   .briefing-highlights li{ position:relative; padding-left:13px; font-size:.74rem; line-height:1.5; color:var(--ink-3); }
   .briefing-highlights li::before{ content:"\2726"; position:absolute; left:0; top:0; font-size:.68rem; color:var(--mustard); }
   .weather-line{
-    display:flex; align-items:center; gap:7px; margin:12px 0 0; padding-top:11px;
-    border-top:1px dashed var(--line); font-size:.78rem; font-weight:700; color:var(--ink-2);
+    display:flex; align-items:center; gap:7px; margin:10px 0 0; padding:0;
+    font-size:.78rem; font-weight:700; color:var(--ink-2);
   }
 
   .fortune-head{ display:flex; align-items:flex-start; gap:9px; }
@@ -627,7 +628,7 @@
   .lucky .v{ display:block; margin-top:2px; font-size:.79rem; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
   .briefing-note{ margin:12px 2px 0; font-size:.7rem; color:var(--ink-3); text-align:right; }
-  .schedule-list[hidden],.weather-line[hidden],.briefing-highlights[hidden],
+  .schedule-list[hidden],.weather-line[hidden],.briefing-highlights[hidden],.briefing-foot[hidden],
   .score-rows[hidden],.fortune-tags[hidden],.lucky-grid[hidden],.briefing-note[hidden]{ display:none; }
   .is-loading{ animation:pulseSoft 1.5s ease-in-out infinite; }
   @keyframes pulseSoft{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
@@ -837,10 +838,12 @@
       <div class="briefing-pane">
         <p class="briefing-summary is-loading" id="briefingSummary">오늘의 브리핑을 불러오고 있어요…</p>
         <ul class="schedule-list" id="scheduleList"></ul>
-        <ul class="briefing-highlights" id="briefingHighlights" hidden></ul>
-        <p class="weather-line" id="weatherLine" hidden>
-          <span aria-hidden="true">🌤️</span><span id="weatherText"></span>
-        </p>
+        <div class="briefing-foot" id="briefingFoot" hidden>
+          <ul class="briefing-highlights" id="briefingHighlights" hidden></ul>
+          <p class="weather-line" id="weatherLine" hidden>
+            <span aria-hidden="true">🌤️</span><span id="weatherText"></span>
+          </p>
+        </div>
       </div>
 
       <div class="fortune-pane">
@@ -1442,6 +1445,7 @@
   var briefingSummaryEl = $('#briefingSummary');
   var scheduleListEl = $('#scheduleList');
   var briefingHighlightsEl = $('#briefingHighlights');
+  var briefingFootEl = $('#briefingFoot');
   var weatherLineEl = $('#weatherLine');
   var weatherTextEl = $('#weatherText');
   var briefingNoteEl = $('#briefingNote');
@@ -1527,6 +1531,7 @@
     if (!raw) return;
     var li = document.createElement('li');
     li.className = 'schedule-item';
+    li.setAttribute('role', 'listitem');
     var dot = document.createElement('span');
     dot.className = 'tick';
     dot.setAttribute('aria-hidden', 'true');
@@ -1607,6 +1612,7 @@
     var wText = weatherText(b.weather);
     weatherTextEl.textContent = wText;
     weatherLineEl.hidden = !wText;
+    briefingFootEl.hidden = briefingHighlightsEl.hidden && weatherLineEl.hidden;
 
     var notes = [];
     var stamp = stampLabel(b.updated_at);
@@ -1627,6 +1633,7 @@
     briefingHighlightsEl.innerHTML = '';
     briefingHighlightsEl.hidden = true;
     weatherLineEl.hidden = true;
+    briefingFootEl.hidden = true;
     briefingNoteEl.textContent = 'data/briefing.json을 열 수 없어요.';
     briefingNoteEl.hidden = false;
   }
