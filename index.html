@@ -560,6 +560,84 @@
   .dialog-actions .btn.soft{ flex:1; background:var(--paper-2); color:var(--ink-2); border:1px solid var(--line); }
   .dialog-actions .btn.soft:hover{ background:var(--sage-mist); color:var(--ink); }
 
+  /* ---------- briefing & eunboki ---------- */
+  .briefing-card{ margin-top:clamp(16px,2.2vw,26px); }
+  .briefing-grid{
+    display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);
+    gap:clamp(12px,1.8vw,20px);
+  }
+  .briefing-pane,.fortune-pane{ min-width:0; border-radius:var(--r-sm); padding:15px 16px 16px; }
+  .briefing-pane{ background:var(--paper-2); border:1px solid var(--line); }
+  .fortune-pane{
+    background:linear-gradient(158deg,var(--mustard-mist),var(--paper-2) 78%);
+    border:1px solid rgba(238,174,60,.3);
+  }
+  [data-theme="night"] .fortune-pane{
+    background:linear-gradient(158deg,#332a19,var(--paper-2) 78%);
+    border-color:rgba(245,194,104,.24);
+  }
+
+  .briefing-summary{ margin:0 0 12px; font-size:.85rem; font-weight:700; line-height:1.62; color:var(--ink); }
+  .schedule-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .schedule-item{ display:flex; align-items:flex-start; gap:9px; font-size:.8rem; line-height:1.55; color:var(--ink-2); }
+  .schedule-item .tick{ flex:0 0 auto; width:7px; height:7px; margin-top:6px; border-radius:50%; background:var(--sage); box-shadow:0 0 0 3px var(--sage-mist); }
+  .schedule-item .when{ font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .schedule-empty{ font-size:.8rem; color:var(--ink-3); }
+  .briefing-highlights{
+    list-style:none; margin:12px 0 0; padding:10px 0 0; border-top:1px dashed var(--line);
+    display:flex; flex-direction:column; gap:5px;
+  }
+  .briefing-highlights li{ position:relative; padding-left:13px; font-size:.74rem; line-height:1.5; color:var(--ink-3); }
+  .briefing-highlights li::before{ content:"\2726"; position:absolute; left:0; top:0; font-size:.68rem; color:var(--mustard); }
+  .weather-line{
+    display:flex; align-items:center; gap:7px; margin:12px 0 0; padding-top:11px;
+    border-top:1px dashed var(--line); font-size:.78rem; font-weight:700; color:var(--ink-2);
+  }
+
+  .fortune-head{ display:flex; align-items:flex-start; gap:9px; }
+  .fortune-orb{ flex:0 0 auto; font-size:1.1rem; line-height:1.3; }
+  .fortune-kicker{ margin:0; font-size:.62rem; font-weight:900; letter-spacing:.13em; text-transform:uppercase; color:#a9761a; }
+  [data-theme="night"] .fortune-kicker{ color:var(--mustard); }
+  .fortune-title{ margin:4px 0 0; font-size:.87rem; font-weight:800; line-height:1.5; letter-spacing:-.01em; }
+
+  .score-rows{ display:flex; flex-direction:column; gap:9px; margin-top:14px; }
+  .score{ display:grid; grid-template-columns:34px minmax(0,1fr) 30px; align-items:center; gap:9px; }
+  .score-label{ font-size:.73rem; font-weight:800; color:var(--ink-2); }
+  .score-bar{ height:7px; border-radius:999px; background:rgba(122,96,66,.15); overflow:hidden; }
+  [data-theme="night"] .score-bar{ background:rgba(255,235,198,.15); }
+  .score-bar i{ display:block; height:100%; width:0; border-radius:999px; background:var(--sage); transition:width .9s var(--ease); }
+  .score.money .score-bar i{ background:var(--mustard); }
+  .score.love .score-bar i{ background:#df8f8c; }
+  .score.work .score-bar i{ background:var(--sage); }
+  .score-num{ font-size:.73rem; font-weight:800; color:var(--ink-2); text-align:right; font-variant-numeric:tabular-nums; }
+  .score.is-top .score-label,.score.is-top .score-num{ color:var(--ink); }
+
+  .fortune-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+  .ftag{
+    display:inline-flex; align-items:center; padding:4px 9px; border-radius:999px;
+    font-size:.69rem; font-weight:800; color:var(--ink-2);
+    background:var(--paper); border:1px solid var(--line);
+  }
+  .ftag.strong{ color:#a9761a; border-color:rgba(238,174,60,.45); }
+  [data-theme="night"] .ftag.strong{ color:var(--mustard); }
+
+  .lucky-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-top:11px; }
+  .lucky{ min-width:0; padding:7px 10px 8px; border-radius:12px; background:var(--paper); border:1px solid var(--line); }
+  .lucky .k{ display:block; font-size:.6rem; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
+  .lucky .v{ display:block; margin-top:2px; font-size:.79rem; font-weight:800; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  .briefing-note{ margin:12px 2px 0; font-size:.7rem; color:var(--ink-3); text-align:right; }
+  .schedule-list[hidden],.weather-line[hidden],.briefing-highlights[hidden],
+  .score-rows[hidden],.fortune-tags[hidden],.lucky-grid[hidden],.briefing-note[hidden]{ display:none; }
+  .is-loading{ animation:pulseSoft 1.5s ease-in-out infinite; }
+  @keyframes pulseSoft{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
+  @media (max-width:860px){
+    .briefing-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width:420px){
+    .lucky-grid{ grid-template-columns:1fr; }
+  }
+
   /* entrance */
   .rise{ animation:rise .6s var(--ease) both; }
   .rise.d1{ animation-delay:.06s; } .rise.d2{ animation-delay:.12s; } .rise.d3{ animation-delay:.18s; }
@@ -746,6 +824,41 @@
       </section>
     </div>
   </main>
+
+  <section class="card briefing-card rise d1" id="briefingCard" aria-labelledby="briefingTitle">
+    <div class="card-head" style="margin-bottom:12px">
+      <div>
+        <span class="badge">morning</span>
+        <h2 id="briefingTitle" style="margin-top:8px">☀️ 오늘의 브리핑 &amp; 🔮 은복이<small id="briefingDate" class="is-loading">불러오는 중…</small></h2>
+      </div>
+    </div>
+
+    <div class="briefing-grid">
+      <div class="briefing-pane">
+        <p class="briefing-summary is-loading" id="briefingSummary">오늘의 브리핑을 불러오고 있어요…</p>
+        <ul class="schedule-list" id="scheduleList"></ul>
+        <ul class="briefing-highlights" id="briefingHighlights" hidden></ul>
+        <p class="weather-line" id="weatherLine" hidden>
+          <span aria-hidden="true">🌤️</span><span id="weatherText"></span>
+        </p>
+      </div>
+
+      <div class="fortune-pane">
+        <div class="fortune-head">
+          <span class="fortune-orb" aria-hidden="true">🔮</span>
+          <div>
+            <p class="fortune-kicker" id="fortuneKicker">은복이 오늘의 운세</p>
+            <p class="fortune-title is-loading" id="fortuneTitle">운세를 불러오고 있어요…</p>
+          </div>
+        </div>
+        <div class="score-rows" id="scoreRows"></div>
+        <div class="fortune-tags" id="fortuneTags"></div>
+        <div class="lucky-grid" id="luckyGrid"></div>
+      </div>
+    </div>
+
+    <p class="briefing-note" id="briefingNote" hidden></p>
+  </section>
 
   <p class="foot">마음에 드는 대로 고쳐 쓰세요 · <span id="footName">하니</span>의 데스크</p>
 </div>
@@ -1323,6 +1436,306 @@
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && timer.running) tick();
   });
+
+  /* ---------------- briefing & eunboki ---------------- */
+  var briefingDateEl = $('#briefingDate');
+  var briefingSummaryEl = $('#briefingSummary');
+  var scheduleListEl = $('#scheduleList');
+  var briefingHighlightsEl = $('#briefingHighlights');
+  var weatherLineEl = $('#weatherLine');
+  var weatherTextEl = $('#weatherText');
+  var briefingNoteEl = $('#briefingNote');
+  var fortuneKickerEl = $('#fortuneKicker');
+  var fortuneTitleEl = $('#fortuneTitle');
+  var scoreRowsEl = $('#scoreRows');
+  var fortuneTagsEl = $('#fortuneTags');
+  var luckyGridEl = $('#luckyGrid');
+
+  var WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+  var SCORE_DEFS = [
+    { key: 'money', label: '재물', cls: 'money' },
+    { key: 'love', label: '연애', cls: 'love' },
+    { key: 'work', label: '직업', cls: 'work' }
+  ];
+  var TOP_ALIAS = { '재물': 'money', '애정': 'love', '연애': 'love', '직업': 'work', '일': 'work' };
+
+  function dayKey(value) {
+    var m = typeof value === 'string' ? value.match(/^(\d{4})-(\d{2})-(\d{2})/) : null;
+    if (!m) return 0;
+    return Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+  }
+
+  function kstShift() { return new Date(Date.now() + 9 * 3600 * 1000); }
+
+  function todayKey() {
+    var t = kstShift();
+    return t.getUTCFullYear() * 10000 + (t.getUTCMonth() + 1) * 100 + t.getUTCDate();
+  }
+
+  function dayLabel(value) {
+    var m = typeof value === 'string' ? value.match(/^(\d{4})-(\d{2})-(\d{2})/) : null;
+    if (!m) return '';
+    var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    var dow = WEEKDAYS[new Date(Date.UTC(y, mo - 1, d)).getUTCDay()];
+    return mo + '월 ' + d + '일 (' + dow + ')';
+  }
+
+  function stampLabel(iso) {
+    if (!iso) return '';
+    var t = new Date(iso);
+    if (isNaN(t.getTime())) return String(iso);
+    var k = new Date(t.getTime() + 9 * 3600 * 1000);
+    var hh = k.getUTCHours(), mm = k.getUTCMinutes();
+    return (k.getUTCMonth() + 1) + '월 ' + k.getUTCDate() + '일 ' +
+      (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+  }
+
+  function pickLatest(data) {
+    if (Array.isArray(data)) {
+      var best = null, bestKey = -1;
+      for (var i = 0; i < data.length; i++) {
+        var row = data[i];
+        if (!row || typeof row !== 'object') continue;
+        var key = dayKey(row.date);
+        if (key >= bestKey) { bestKey = key; best = row; }
+      }
+      return best;
+    }
+    if (data && typeof data === 'object') {
+      if (Array.isArray(data.briefings)) return pickLatest(data.briefings);
+      if (Array.isArray(data.log)) return pickLatest(data.log);
+      if (Array.isArray(data.entries)) return pickLatest(data.entries);
+      return data;
+    }
+    return null;
+  }
+
+  function loadJson(path) {
+    var bust = (path.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now();
+    return fetch(path + bust, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+  }
+
+  function textOf(value) {
+    return value === null || value === undefined ? '' : String(value).trim();
+  }
+
+  function addScheduleItem(box, value) {
+    var raw = textOf(value);
+    if (!raw) return;
+    var li = document.createElement('li');
+    li.className = 'schedule-item';
+    var dot = document.createElement('span');
+    dot.className = 'tick';
+    dot.setAttribute('aria-hidden', 'true');
+    var body = document.createElement('span');
+    var cut = raw.indexOf('·');
+    if (cut > 0) {
+      var when = raw.slice(0, cut).trim();
+      var what = raw.slice(cut + 1).trim();
+      var whenEl = document.createElement('span');
+      whenEl.className = 'when';
+      whenEl.textContent = when;
+      body.appendChild(whenEl);
+      body.appendChild(document.createTextNode(' · ' + what));
+    } else {
+      body.textContent = raw;
+    }
+    li.appendChild(dot);
+    li.appendChild(body);
+    box.appendChild(li);
+  }
+
+  function weatherText(w) {
+    if (!w) return '';
+    if (typeof w === 'string') return w.trim();
+    if (typeof w !== 'object') return '';
+    var parts = [];
+    var head = w.icon || w.emoji || '';
+    if (head) parts.push(String(head));
+    var desc = w.desc || w.summary || w.condition || '';
+    if (desc) parts.push(String(desc));
+    if (w.temp !== null && w.temp !== undefined && w.temp !== '') {
+      parts.push(typeof w.temp === 'number' ? w.temp + '°' : String(w.temp));
+    } else if (w.temp_min !== null && w.temp_min !== undefined || w.temp_max !== null && w.temp_max !== undefined) {
+      var lo = w.temp_min === null || w.temp_min === undefined ? '–' : w.temp_min;
+      var hi = w.temp_max === null || w.temp_max === undefined ? '–' : w.temp_max;
+      parts.push(lo + '° / ' + hi + '°');
+    }
+    if (w.feels_like !== null && w.feels_like !== undefined && w.feels_like !== '') {
+      parts.push('체감 ' + w.feels_like + '°');
+    }
+    if (w.air) parts.push(String(w.air));
+    return parts.length ? parts.join(' · ') : '';
+  }
+
+  function renderBriefing(data) {
+    var b = pickLatest(data);
+    if (!b) throw new Error('empty briefing');
+    var list = Array.isArray(b.schedule) ? b.schedule : [];
+
+    var label = dayLabel(b.date);
+    briefingDateEl.textContent = label ? label + ' · 매일 07:18 자동 갱신' : '매일 07:18 자동 갱신';
+    briefingDateEl.classList.remove('is-loading');
+
+    var summary = textOf(b.summary);
+    briefingSummaryEl.textContent = summary || (list.length ? '오늘 일정 ' + list.length + '건이에요.' : '오늘은 정해진 일정이 없어요.');
+    briefingSummaryEl.classList.remove('is-loading');
+
+    scheduleListEl.innerHTML = '';
+    list.forEach(function (item) { addScheduleItem(scheduleListEl, item); });
+    if (!scheduleListEl.children.length) {
+      var empty = document.createElement('li');
+      empty.className = 'schedule-empty';
+      empty.textContent = '오늘은 정해진 일정이 없어요.';
+      scheduleListEl.appendChild(empty);
+    }
+
+    var highlights = Array.isArray(b.highlights) ? b.highlights : (textOf(b.highlights) ? [b.highlights] : []);
+    briefingHighlightsEl.innerHTML = '';
+    highlights.forEach(function (item) {
+      var txt = textOf(item);
+      if (!txt) return;
+      var li = document.createElement('li');
+      li.textContent = txt;
+      briefingHighlightsEl.appendChild(li);
+    });
+    briefingHighlightsEl.hidden = !briefingHighlightsEl.children.length;
+
+    var wText = weatherText(b.weather);
+    weatherTextEl.textContent = wText;
+    weatherLineEl.hidden = !wText;
+
+    var notes = [];
+    var stamp = stampLabel(b.updated_at);
+    if (stamp) notes.push('마지막 갱신 ' + stamp);
+    if (dayKey(b.date) && dayKey(b.date) < todayKey()) {
+      notes.push('오늘 운세·일정은 07:18 브리핑에서 채워져요');
+    }
+    briefingNoteEl.textContent = notes.join(' · ');
+    briefingNoteEl.hidden = !notes.length;
+  }
+
+  function failBriefing() {
+    briefingDateEl.textContent = '오늘의 브리핑';
+    briefingDateEl.classList.remove('is-loading');
+    briefingSummaryEl.classList.remove('is-loading');
+    briefingSummaryEl.textContent = '브리핑을 아직 불러오지 못했어요. 잠시 뒤 새로고침하면 다시 시도해요.';
+    scheduleListEl.innerHTML = '';
+    briefingHighlightsEl.innerHTML = '';
+    briefingHighlightsEl.hidden = true;
+    weatherLineEl.hidden = true;
+    briefingNoteEl.textContent = 'data/briefing.json을 열 수 없어요.';
+    briefingNoteEl.hidden = false;
+  }
+
+  function scoreValue(value) {
+    var n = typeof value === 'number' ? value : parseFloat(value);
+    if (isNaN(n)) return null;
+    return Math.max(0, Math.min(100, Math.round(n)));
+  }
+
+  function renderFortune(data) {
+    var row = pickLatest(data);
+    if (!row) throw new Error('empty fortune');
+
+    var label = dayLabel(row.date);
+    fortuneKickerEl.textContent = label ? '은복이 오늘의 운세 · ' + label : '은복이 오늘의 운세';
+    fortuneTitleEl.textContent = textOf(row.title) || '오늘의 기운을 살펴보는 중이에요.';
+    fortuneTitleEl.classList.remove('is-loading');
+
+    var topKey = TOP_ALIAS[textOf(row.top)] || '';
+    scoreRowsEl.innerHTML = '';
+    SCORE_DEFS.forEach(function (def) {
+      var v = scoreValue(row[def.key]);
+      if (v === null) return;
+      var rowEl = document.createElement('div');
+      rowEl.className = 'score ' + def.cls + (def.key === topKey ? ' is-top' : '');
+      var labelEl = document.createElement('span');
+      labelEl.className = 'score-label';
+      labelEl.textContent = def.label;
+      var barEl = document.createElement('div');
+      barEl.className = 'score-bar';
+      barEl.setAttribute('role', 'progressbar');
+      barEl.setAttribute('aria-label', def.label + ' 점수');
+      barEl.setAttribute('aria-valuemin', '0');
+      barEl.setAttribute('aria-valuemax', '100');
+      barEl.setAttribute('aria-valuenow', String(v));
+      var fill = document.createElement('i');
+      barEl.appendChild(fill);
+      var numEl = document.createElement('span');
+      numEl.className = 'score-num';
+      numEl.textContent = String(v);
+      rowEl.appendChild(labelEl);
+      rowEl.appendChild(barEl);
+      rowEl.appendChild(numEl);
+      scoreRowsEl.appendChild(rowEl);
+      requestAnimationFrame(function () { fill.style.width = v + '%'; });
+    });
+    scoreRowsEl.hidden = !scoreRowsEl.children.length;
+
+    var tags = [];
+    if (textOf(row.ganji)) tags.push({ text: textOf(row.ganji) + '일', strong: false });
+    if (textOf(row.element)) tags.push({ text: '오행 · ' + textOf(row.element), strong: false });
+    if (textOf(row.sipsin)) tags.push({ text: '십신 · ' + textOf(row.sipsin), strong: false });
+    if (textOf(row.top)) tags.push({ text: '가장 좋은 기운 · ' + textOf(row.top), strong: true });
+    fortuneTagsEl.innerHTML = '';
+    tags.forEach(function (tag) {
+      var el = document.createElement('span');
+      el.className = 'ftag' + (tag.strong ? ' strong' : '');
+      el.textContent = tag.text;
+      fortuneTagsEl.appendChild(el);
+    });
+    fortuneTagsEl.hidden = !tags.length;
+
+    var lucky = [];
+    if (textOf(row.color)) lucky.push({ k: '행운의 색', v: textOf(row.color) });
+    if (textOf(row.item)) lucky.push({ k: '행운의 물건', v: textOf(row.item) });
+    if (textOf(row.food)) lucky.push({ k: '행운의 음식', v: textOf(row.food) });
+    if (Array.isArray(row.numbers) && row.numbers.length) {
+      lucky.push({ k: '행운의 숫자', v: row.numbers.join(', ') });
+    } else if (textOf(row.numbers)) {
+      lucky.push({ k: '행운의 숫자', v: textOf(row.numbers) });
+    }
+    luckyGridEl.innerHTML = '';
+    lucky.forEach(function (cell) {
+      var el = document.createElement('div');
+      el.className = 'lucky';
+      var k = document.createElement('span');
+      k.className = 'k';
+      k.textContent = cell.k;
+      var v = document.createElement('span');
+      v.className = 'v';
+      v.textContent = cell.v;
+      v.title = cell.v;
+      el.appendChild(k);
+      el.appendChild(v);
+      luckyGridEl.appendChild(el);
+    });
+    luckyGridEl.hidden = !lucky.length;
+  }
+
+  function failFortune() {
+    fortuneKickerEl.textContent = '은복이 오늘의 운세';
+    fortuneTitleEl.classList.remove('is-loading');
+    fortuneTitleEl.textContent = '운세를 아직 불러오지 못했어요. 잠시 뒤 새로고침하면 다시 시도해요.';
+    scoreRowsEl.innerHTML = '';
+    scoreRowsEl.hidden = true;
+    fortuneTagsEl.innerHTML = '';
+    fortuneTagsEl.hidden = true;
+    luckyGridEl.innerHTML = '';
+    luckyGridEl.hidden = true;
+  }
+
+  if (typeof fetch === 'function') {
+    loadJson('./data/briefing.json').then(renderBriefing).catch(failBriefing);
+    loadJson('./data/eunboki_log.json').then(renderFortune).catch(failFortune);
+  } else {
+    failBriefing();
+    failFortune();
+  }
 
   /* ---------------- fit ---------------- */
   var resizeTimer = null;
