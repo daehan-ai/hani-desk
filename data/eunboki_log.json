@@ -1,0 +1,74 @@
+[
+  {
+    "date": "2026-11-28",
+    "ganji": "병오",
+    "sipsin": "정인",
+    "element": "불",
+    "title": "기분 좋은 소식이 연달아 들려오는 날",
+    "money": 81,
+    "love": 78,
+    "work": 99,
+    "top": "직업",
+    "color": "흰색",
+    "item": "꽃",
+    "food": "냉면",
+    "numbers": [
+      6,
+      7
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "ganji": "정미",
+    "sipsin": "편인",
+    "element": "흙",
+    "title": "날개를 펴고 날아오르는 날",
+    "money": 98,
+    "love": 85,
+    "work": 72,
+    "top": "재물",
+    "color": "노란색",
+    "item": "거울",
+    "food": "감자탕",
+    "numbers": [
+      1,
+      9
+    ]
+  },
+  {
+    "date": "2026-11-30",
+    "ganji": "무신",
+    "sipsin": "겁재",
+    "element": "금",
+    "title": "올바른 태도가 중요한 날",
+    "money": 83,
+    "love": 75,
+    "work": 93,
+    "top": "직업",
+    "color": "노란색",
+    "item": "컵",
+    "food": "카레",
+    "numbers": [
+      1,
+      7
+    ]
+  },
+  {
+    "date": "2026-12-01",
+    "ganji": "기유",
+    "sipsin": "비견",
+    "element": "금",
+    "title": "마음먹은 대로 이루어지는 날",
+    "money": 71,
+    "love": 80,
+    "work": 94,
+    "top": "직업",
+    "color": "주황색",
+    "item": "선크림",
+    "food": "사탕",
+    "numbers": [
+      2,
+      4
+    ]
+  }
+]
